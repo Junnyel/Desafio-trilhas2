@@ -7,33 +7,35 @@
     <link rel="stylesheet" href="style.css">
 </head>  
 <body> <header>
-        <h1>Formulário de Inscrição</h1>
-        <p>Preencha o formulário abaixo para se inscrever no programa trilhas.</p>
+    
     </header>
-    <div class="form-container">    
+    <main class="container">
+            <section class="form-container">
+                <h1>Informacoes do  Participante</h1>   
         <label for="nome">Nome Completo:</label>
         <input 
             type="text"
             id="nome" 
             name="nome" required>
+            placeholder=" Maria Silva">
         <label for="data">Data de Nascimento:</label>
         <input 
             type="date" 
             id="data" 
             name="data" required
-            placeholder="dd/mm/aaaa">
+            placeholder="06/05/2000">
+         <label for="cpf">CPF:</label>
+        <input 
+            type="text" 
+            id="cpf" 
+            name="cpf" required
+            placeholder="123.456.789-00">        
         <label for="email">Email:</label>
         <input 
             type="email" 
             id="email" 
             name="email" required
-            placeholder="exemplo@email.com">
-        <label for="cpf">CPF:</label>
-        <input 
-            type="text" 
-            id="cpf" 
-            name="cpf" required
-            placeholder="000.000.000-00">
+            placeholder="daianesilva@gmail.com">
         <label for="telefone">Telefone:</label>
         <input 
             type="tel" 
@@ -48,6 +50,11 @@
          <button type="reset">Cancelar</button>
        <button type="submit">Fazer inscriçao</button>
     </form>
+            </section>
+     <aside class="image-container">
+    <img src="assets/Ilustration.png" alt="Ilustraçao" class="ilustracao">
+    <img src="assets/logo-trilhas-inova.png" alt="Logo" class="logo">
+</aside>
     <script src="script.js"></script>
 </body>
 
