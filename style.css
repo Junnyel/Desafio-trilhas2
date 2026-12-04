@@ -94,6 +94,20 @@ h2 {
    flex-grow: 0;
 
  }
+.label-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+ 
+ font-family: Poppins;
+font-weight: 400;
+font-style: Regular;
+font-size: 14px;
+line-height: 140%;
+letter-spacing: 0%;
+color:#57534E
+}
  .image-container {
     flex: 1;
     display: flex;
