@@ -245,4 +245,12 @@ select {
     gap: 40px;
     padding: 40px 24px;
   }
+  .validRule{
+   
+     color:#d93025;
+   }
+  .invalidRule{
+     color:#1e8e3e;
+
+   }
 }
