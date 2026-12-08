@@ -1,247 +1,81 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-
- *{ margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-
-:root {
-  --bg: #ffe5d6;
-  --blue: #2035a6;
-  --text: #1f1a17;
-  --muted: #5c5550;
-  --placeholder: #8a8a8a;
-  --border: #d9d9d9;
-}
-body {
-   font-family: "Poppins", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 50px 20px;
- }
- 
-
- .container {
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-    max-width: 1100px;
-    min-height: 100vh;
-  
-  
-  
- }
- .form-container {
-    display:flex;
-    flex-direction: column; 
-    width: 656px; 
-    height: auto;
-    padding: 64px;
-    background-color: #ffffff;
-  
-    font-family: "Poppins";
-    font-weight: 600;
-    font-style: SemiBold;
-    font-size: 16px;
-    line-height: 125%;
-    letter-spacing: 0%;
-    vertical-align: middle;
-
+const nameInput = document.querySelector('#nome');
+const nameRule = document.querySelector('#name-rule');
+nameInput.addEventListener("input", () => {
+    const value = nameInput.value;
+    console.log(value);
+    if (value.length >= 7) {
+        nameRule.classList.add("validRule")
+        nameRule.classList.remove("invalidRule")
+    } else {
+        nameRule.classList.add("invalidRule")
+        nameRule.classList.remove("validRule")
     }
-  .validRule{
-    color:#1e8e3e;
-   }
-  .invalidRule{
-    color:#d93025;
+});
+const dateInput = document.querySelector('#data');
+const dateRule = document.querySelector('#date-rule');
+dateInput.addEventListener("input", () => {
+    const value = dateInput.value;
+    console.log(value);
+    const dateParts = value.split('/');
+    const [day, month, year] = dateParts;
+    const birthDate = new Date(`${year}-${month}-${day}`);
+    const today = new Date();
+    const age = today.getFullYear() - birthDate.getFullYear();
+    if (age >= 18) {
+        dateRule.classList.add("validRule")
+        dateRule.classList.remove("invalidRule")
+    } else {
+        dateRule.classList.add("invalidRule")
+        dateRule.classList.remove("validRule")
+    }
+});
+const cpfInput = document.querySelector('#cpf');
+const cpfRule = document.querySelector('#cpf-rule');
+cpfInput.addEventListener("input", () => {
+    const value = cpfInput.value;
+    console.log(value);
+    const cpfRegex = /^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/;
+    const cpfIsValid = cpfRegex.test(value);
+    if (cpfIsValid) {
+        cpfRule.classList.add("validRule")
+        cpfRule.classList.remove("invalidRule")
+    } else {
+        cpfRule.classList.add("invalidRule")
+        cpfRule.classList.remove("validRule")
+    }
+});
 
-   }
 
-h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-
-
-}
-
-.subtitle {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 1.05rem;
-  font-family: "Poppins";
-  font-weight: 400;
-  font-style: Regular;
-  font-size: 16px;
-  line-height: 150%;
-  letter-spacing: 0%;
-  vertical-align: middle;
-
-}
-
-h2 {
-  margin: 38px 0 22px;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-
- .aside { 
+const emailInput = document.querySelector('#email');
+const emailRule =document.querySelector('#email-rule');
+emailInput.addEventListener("input", () => {
+    const value = emailInput.value;
+    console.log(value);
   
-  flex-direction: column;
-  background-color: #2135a6;
-  width: 528px;
-  height: 30px;
-  opacity: 1;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 125%;
-  display: flex;
-  align-items: center;
-  order: 0;
-  align-self: stretch;
-  flex-shrink: 0;
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    const emailIsValid = emailRegex.test(value);
+    if (emailIsValid) {
 
- }
- .label-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
- 
-  font-family: "Poppins";
-  font-weight: 400;
-  font-style: Regular;
-  font-size: 14px;
-  line-height: 140%;
-  letter-spacing: 0%;
-  color:#57534E;
-
-  margin-bottom: 8px;}
-
-
-input,
-select {
-  width: 100%;
-  height: 48px;
-  padding: 0 14px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: var(--text);
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.terms {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.terms input[type="checkbox"] {
-  appearance: none;
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  margin-top: 2px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.terms input[type="checkbox"]:checked {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5l4 4 8-8'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-.terms a{
-  color: #E43A12;
-  text-decoration: none;
-}
-.image-container {
-   
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: #2135a6;
-  padding: 20px;
- }
- .illustracao {
-  width: 80%;
-  opacity: 1;
-  top: 140px;
-  left: 712px;
- }
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16px;
-  margin-top: 24px;
- }
-.button {
-  display: flex;
-  align-items: center;
-  margin-top: 20px;
- }
-.btn-cancelar {
-  flex: 1;
-  background-color: #ffffff;
-  color: #E43A12;
-  border: 1px solid #E43A12;
-  border-radius: 8px;
-  min-width: 123px;
-  padding: 12px 24px;
-  display: inline-block;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: Poppins;
-  font-weight: 500;
-  font-size: 16px;    
- }
-.btn-submit {flex: 1;
-  background-color: #E43A12;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  min-width:120px;
-  height: 48px;
-  padding: 12px 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: Poppins;
-  font-weight: 500;
-  font-size: 16px; 
-}
-@media (max-width: 900px) {
-  .container {
-    flex-direction: column;
-  }
-
-  .form-container {
-    padding: 32px 24px 40px;
-  }
-
-  .image-container {
-    gap: 40px;
-    padding: 40px 24px;
-  }
-}
+        emailRule.classList.add("validRule")
+        emailRule.classList.remove("invalidRule")
+    } else {
+        emailRule.classList.add("invalidRule")
+        emailRule.classList.remove("validRule")
+    
+    }
+});
+const telefoneInput = document.querySelector('#telefone');
+const telefoneRule = document.querySelector('#telefone-rule');
+telefoneInput.addEventListener("input", () => {
+    const value = telefoneInput.value;
+    console.log(value);
+const telefoneRegex = /^\(?\d{2}\)?[\s-]?\d{4,5}-?\d{4}$/;
+const telefoneIsValid = telefoneRegex.test(value);
+if (telefoneIsValid) 
+    {
+        telefoneRule.classList.add("validRule")
+        telefoneRule.classList.remove("invalidRule")
+} else {
+        telefoneRule.classList.add("invalidRule")
+        telefoneRule.classList.remove("validRule")
+}});
